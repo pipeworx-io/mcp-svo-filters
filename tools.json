@@ -1,0 +1,105 @@
+[
+  {
+    "name": "svo_find_filters",
+    "description": "Find astronomical photometric filters in the Spanish Virtual Observatory Filter Profile Service by facility (telescope or mission, e.g. JWST, HST, Euclid), instrument (e.g. NIRCam), band (e.g. F200W) and/or an effective-wavelength range in Angstrom. Returns each match with pivot, mean and effective wavelength, effective width, FWHM, min and max wavelength, magnitude system and zero point, all in the units the service publishes (reported in wavelength_unit). Give at least one of facility, instrument, band, or wavelength_min/wavelength_max. Use svo_get_filter for the transmission curve of one filter.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "facility": {
+          "type": "string",
+          "description": "Telescope or mission name as the service lists it, e.g. \"JWST\", \"HST\", \"Euclid\", \"GAIA\"."
+        },
+        "instrument": {
+          "type": "string",
+          "description": "Instrument name, e.g. \"NIRCam\", \"ACS_WFC\", \"VIS\"."
+        },
+        "band": {
+          "type": "string",
+          "description": "Band or filter name, e.g. \"F200W\". Matched case-insensitively against the filter ID suffix."
+        },
+        "wavelength_min": {
+          "type": "number",
+          "description": "Lower bound of effective wavelength, in Angstrom."
+        },
+        "wavelength_max": {
+          "type": "number",
+          "description": "Upper bound of effective wavelength, in Angstrom."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum filters to return (default 50, max 200)."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "facility"
+          ]
+        },
+        {
+          "required": [
+            "instrument"
+          ]
+        },
+        {
+          "required": [
+            "band"
+          ]
+        },
+        {
+          "required": [
+            "wavelength_min"
+          ]
+        },
+        {
+          "required": [
+            "wavelength_max"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "svo_get_filter",
+    "description": "Get one astronomical filter profile from the Spanish Virtual Observatory Filter Profile Service: pivot, mean, effective, peak and central wavelength, effective width, FWHM, min/max wavelength, magnitude system, zero point, and the transmission curve. Wavelengths are in the unit the service publishes (reported in wavelength_unit, normally Angstrom). Give filter_id (e.g. \"JWST/NIRCam.F200W\") or facility + instrument + band. The curve is thinned evenly to max_points (default 200, max 2000, endpoints kept); the response reports curve_points_total, curve_points_returned and curve_points_omitted.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "filter_id": {
+          "type": "string",
+          "description": "Service filter ID, \"Facility/Instrument.Band\", e.g. \"JWST/NIRCam.F200W\"."
+        },
+        "facility": {
+          "type": "string",
+          "description": "With instrument and band, an alternative to filter_id, e.g. \"JWST\"."
+        },
+        "instrument": {
+          "type": "string",
+          "description": "e.g. \"NIRCam\"."
+        },
+        "band": {
+          "type": "string",
+          "description": "e.g. \"F200W\"."
+        },
+        "max_points": {
+          "type": "number",
+          "description": "Maximum transmission curve points to return (default 200, max 2000). 0 returns no curve, only the point count."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "filter_id"
+          ]
+        },
+        {
+          "required": [
+            "facility",
+            "instrument",
+            "band"
+          ]
+        }
+      ]
+    }
+  }
+]
